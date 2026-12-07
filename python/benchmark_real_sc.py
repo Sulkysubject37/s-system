@@ -9,6 +9,7 @@ from sklearn.decomposition import NMF
 from sklearn.neighbors import NearestNeighbors
 
 sys.path.insert(0, os.path.dirname(__file__))
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 from s_system import SSystemEngine, linearize_log1p
 
 
@@ -207,10 +208,10 @@ def run_emt_experiment():
     print("REAL DATA EXPERIMENT 1: Cook & Vanderhyden (2020) A549 TGF-b EMT")
     print("=" * 72)
 
-    with zipfile.ZipFile("/Users/sulky/Desktop/s-system-/data/emt/AE_EMT_normalized.csv.zip") as zf:
+    with zipfile.ZipFile(os.path.join(DATA_DIR, "emt", "AE_EMT_normalized.csv.zip")) as zf:
         with zf.open("AE_EMT_normalized.csv") as f:
             df = pd.read_csv(f, index_col=0)
-    tdf = pd.read_csv("/Users/sulky/Desktop/s-system-/data/emt/AE_EMT_time.csv", index_col=0)
+    tdf = pd.read_csv(os.path.join(DATA_DIR, "emt", "AE_EMT_time.csv"), index_col=0)
     common = df.columns.intersection(tdf.index)
     expr_log = df[common].T  # [3133 cells x 3000 genes]
     expr_lin = pd.DataFrame(linearize_log1p(expr_log.values), index=expr_log.index, columns=expr_log.columns)
@@ -262,7 +263,7 @@ def run_pancreas_velocity_experiment():
     print("REAL DATA EXPERIMENT 2: Pancreatic Endocrinogenesis (Static M=1 RNA Velocity)")
     print("=" * 72)
 
-    adata = ad.read_h5ad("/Users/sulky/Desktop/s-system-/data/endocrinogenesis_day15.h5ad")
+    adata = ad.read_h5ad(os.path.join(DATA_DIR, "endocrinogenesis_day15.h5ad"))
     stages = {
         "Ductal": ["Sox9", "Hes1", "Krt19", "Spp1"],
         "Ngn3_EP": ["Neurog3", "Btbd17", "Gadd45a", "Ppp1r14a"],
@@ -344,7 +345,7 @@ def run_larry_clonal_experiment():
     print("REAL DATA EXPERIMENT 3: Weinreb et al. (2020) LARRY Clonal Hematopoiesis")
     print("=" * 72)
 
-    adata = ad.read_h5ad("/Users/sulky/Desktop/s-system-/data/larry_subsampled.h5ad")
+    adata = ad.read_h5ad(os.path.join(DATA_DIR, "larry_subsampled.h5ad"))
     Xc = adata.obsm["X_clone"].toarray()
     t = adata.obs["time_info"].astype(int).values
     c_idx = Xc.argmax(axis=1)

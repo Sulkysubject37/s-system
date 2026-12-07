@@ -41,6 +41,8 @@ Standalone Zig engine and C-ABI shared library (`libssystem`) for discovering sp
     ├── verify_python_bridge.py   # C-ABI equivalence & synthetic verification (5 checks)
     ├── benchmark_real_sc.py      # Head-to-head real single-cell & NB-UMI stress benchmarks
     └── validate_biology.py       # Bootstraps, shuffled negative controls & perturbation validation
+├── LICENSE
+└── requirements.txt
 ```
 
 ## Build & CLI Usage
@@ -88,3 +90,19 @@ alpha, beta, g_mat, h_mat = engine.get_parameters()
 ```
 
 Note: The C-ABI `discover_weak_form*` wrapper exposes `discoverWeakFormSSystem` directly; internal `AdaptR` time-warp CV (`discoverWeakFormAdaptive`) is currently wired into the standalone Zig CLI.
+
+## Python Setup & Optional External Data
+
+```bash
+pip install -r requirements.txt
+```
+
+`zig build test`, `demo`, `bench`, `run`/`inspect`/`velocity`/`simulate` on your own files, and `python/verify_python_bridge.py` work without external datasets. The `gse147405`, `larry`, `benchmark_real_sc.py`, and `validate_biology.py` runners expect the public datasets (excluded from git via `.gitignore`) under `data/`:
+- `data/gse147405/` (`GSE147405_A549_TGFB1_TimeCourse_{UMI_matrix,metadata}.csv.gz` and `KinaseScreen_{UMI_matrix,metadata}.csv.gz`)
+- `data/emt/` (`AE_EMT_normalized.csv.zip`, `AE_EMT_time.csv`)
+- `data/endocrinogenesis_day15.h5ad`
+- `data/larry_subsampled.h5ad`
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

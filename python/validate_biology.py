@@ -9,6 +9,7 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.cluster import KMeans
 
 sys.path.insert(0, os.path.dirname(__file__))
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 from s_system import SSystemEngine
 
 
@@ -24,10 +25,10 @@ def bootstrap_emt():
     print("VALIDATION 1A: Cook EMT Bootstrap Stability & Time-Shuffle Negative Control")
     print("=" * 72)
 
-    with zipfile.ZipFile("/Users/sulky/Desktop/s-system-/data/emt/AE_EMT_normalized.csv.zip") as zf:
+    with zipfile.ZipFile(os.path.join(DATA_DIR, "emt", "AE_EMT_normalized.csv.zip")) as zf:
         with zf.open("AE_EMT_normalized.csv") as f:
             df = pd.read_csv(f, index_col=0)
-    tdf = pd.read_csv("/Users/sulky/Desktop/s-system-/data/emt/AE_EMT_time.csv", index_col=0)
+    tdf = pd.read_csv(os.path.join(DATA_DIR, "emt", "AE_EMT_time.csv"), index_col=0)
     common = df.columns.intersection(tdf.index)
     expr_log = df[common].T
     tp_labels = tdf.loc[common, "x"]
@@ -109,7 +110,7 @@ def bootstrap_pancreas():
     print("\n" + "=" * 72)
     print("VALIDATION 1B: Pancreas E15.5 Bootstrap Stability & Velocity-Shuffle Null")
     print("=" * 72)
-    adata = ad.read_h5ad("/Users/sulky/Desktop/s-system-/data/endocrinogenesis_day15.h5ad")
+    adata = ad.read_h5ad(os.path.join(DATA_DIR, "endocrinogenesis_day15.h5ad"))
     stages = {
         "Ductal": ["Sox9", "Hes1", "Krt19", "Spp1"],
         "Ngn3_EP": ["Neurog3", "Btbd17", "Gadd45a", "Ppp1r14a"],
@@ -176,7 +177,7 @@ def validate_larry_clones_and_null():
     print("\n" + "=" * 72)
     print("VALIDATION 1C: LARRY 5-Fold Clone CV, Bootstrap Stability & Barcode-Shuffle Null")
     print("=" * 72)
-    adl = ad.read_h5ad("/Users/sulky/Desktop/s-system-/data/larry_subsampled.h5ad")
+    adl = ad.read_h5ad(os.path.join(DATA_DIR, "larry_subsampled.h5ad"))
     Xc = adl.obsm["X_clone"].toarray()
     t = adl.obs["time_info"].astype(int).values
     c_idx = Xc.argmax(axis=1)
@@ -276,10 +277,10 @@ def validate_experimental_perturbations():
     print("=" * 72)
     from benchmark_real_sc import fit_weak_form_linear_ode, integrate_linear_ode, evaluate_cloud_forecast
 
-    tc_m = pd.read_csv("/Users/sulky/Desktop/s-system-/data/gse147405/GSE147405_A549_TGFB1_TimeCourse_metadata.csv.gz", index_col=0)
-    tc_x = pd.read_csv("/Users/sulky/Desktop/s-system-/data/gse147405/GSE147405_A549_TGFB1_TimeCourse_UMI_matrix.csv.gz", index_col=0)
-    ks_m = pd.read_csv("/Users/sulky/Desktop/s-system-/data/gse147405/GSE147405_A549_TGFB1_KinaseScreen_metadata.csv.gz", index_col=0)
-    ks_x = pd.read_csv("/Users/sulky/Desktop/s-system-/data/gse147405/GSE147405_A549_TGFB1_KinaseScreen_UMI_matrix.csv.gz", index_col=0)
+    tc_m = pd.read_csv(os.path.join(DATA_DIR, "gse147405", "GSE147405_A549_TGFB1_TimeCourse_metadata.csv.gz"), index_col=0)
+    tc_x = pd.read_csv(os.path.join(DATA_DIR, "gse147405", "GSE147405_A549_TGFB1_TimeCourse_UMI_matrix.csv.gz"), index_col=0)
+    ks_m = pd.read_csv(os.path.join(DATA_DIR, "gse147405", "GSE147405_A549_TGFB1_KinaseScreen_metadata.csv.gz"), index_col=0)
+    ks_x = pd.read_csv(os.path.join(DATA_DIR, "gse147405", "GSE147405_A549_TGFB1_KinaseScreen_UMI_matrix.csv.gz"), index_col=0)
 
     mods = {
         "Epithelial": ["CDH1", "EPCAM", "KRT19", "KRT8", "CLDN4", "ELF3"],
