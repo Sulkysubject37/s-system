@@ -1,0 +1,10 @@
+.zig-cache/
+zig-out/
+.venv/
+data/
+LARRY_data/
+__pycache__/
+*.pyc
+*.pdf
+*.tex
+.DS_Store
